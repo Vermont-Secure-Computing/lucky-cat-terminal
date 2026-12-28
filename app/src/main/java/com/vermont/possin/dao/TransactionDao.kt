@@ -34,7 +34,7 @@ interface TransactionDao {
     @Update
     suspend fun update(transaction: Transaction)
 
-    @Query("SELECT * FROM transactions")
+    @Query("SELECT * FROM transactions ORDER BY id DESC")
     fun getAllTransactions(): Flow<List<Transaction>>
 
     @Query("SELECT * FROM transactions WHERE txid = :txid LIMIT 1")
